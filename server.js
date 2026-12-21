@@ -32,6 +32,10 @@ function ready(req, res, next) {
 }
 app.get("/health", (_req, res) => res.json({ ok: true, configured: !!supabase }));
 
+app.get('/', (req, res) => {
+  res.send('Server is running properly!');
+});
+
 app.get("/api/events/:slug/photos", ready, async (req, res) => {
   const { data: event, error: eventError } = await supabase
     .from("events").select("id,title,slug").eq("slug", req.params.slug).eq("is_active", true).maybeSingle();
