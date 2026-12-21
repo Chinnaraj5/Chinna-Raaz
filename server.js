@@ -83,4 +83,4 @@ app.post("/api/admin/photos/:photoId/publish", ready, adminOnly, async (req, res
 
 app.listen(Number(process.env.PORT || 8080), () => {
   console.log(`CHINNA EDITS API listening on ${process.env.PORT || 8080}`);
-});/
+});
